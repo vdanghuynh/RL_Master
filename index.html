@@ -105,7 +105,7 @@
             <div class="py-4 flex justify-between items-center flex-wrap gap-4">
                 <div class="flex items-center gap-4">
                     <!-- UIT Logo -->
-                    <img src="https://en.uit.edu.vn/sites/vi/files/uit20-06.png" alt="UIT Logo" class="h-14 w-auto object-contain">
+                    <img src="assets/uit-logo.png" alt="UIT Logo" class="h-14 w-auto object-contain">
                     <div>
                         <h1 class="text-2xl font-bold text-slate-800 tracking-tight leading-none">NT2213 <span class="text-uit-primary font-light">| Reinforcement Learning for Cybersecurity</span></h1>
                         <p class="text-sm text-slate-500 mt-1">Dr. Dang Van Huynh • VNUHCM-UIT</p>
@@ -362,17 +362,12 @@
                             </tr>
                             <tr class="bg-white border-b hover:bg-slate-50">
                                 <td class="px-6 py-4 font-medium text-slate-900">Research Project</td>
-                                <td class="px-6 py-4">35%</td>
+                                <td class="px-6 py-4">40%</td>
                                 <td class="px-6 py-4">Report, source code, slides and defence</td>
                             </tr>
                             <tr class="bg-white border-b hover:bg-slate-50">
-                                <td class="px-6 py-4 font-medium text-slate-900">Paper Review</td>
-                                <td class="px-6 py-4">10%</td>
-                                <td class="px-6 py-4">Individual two-page critique of one research paper</td>
-                            </tr>
-                            <tr class="bg-white border-b hover:bg-slate-50">
                                 <td class="px-6 py-4 font-medium text-slate-900">Participation</td>
-                                <td class="px-6 py-4">5%</td>
+                                <td class="px-6 py-4">10%</td>
                                 <td class="px-6 py-4">Attendance and discussion</td>
                             </tr>
                         </tbody>
@@ -397,7 +392,7 @@
 
                 <!-- 2. UIT Banner (Center) -->
                 <div class="flex justify-center">
-                    <img src="https://en.uit.edu.vn/sites/vi/files/banner_en.png" alt="UIT Banner" class="h-auto max-h-32 w-auto object-contain">
+                    <img src="assets/uit-banner.png" alt="UIT Banner" class="h-auto max-h-32 w-auto object-contain">
                 </div>
 
                 <!-- 3. Instructor Info (Right) -->
@@ -501,7 +496,7 @@
                                 "Incident response with service-disruption limits"
                             ],
                             "reading": "Hoang et al. Section 9.1; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2403.00420\" target=\"_blank\" rel=\"noopener\">Schott et al. survey</a>",
-                            "lab": "Analyse an attack on a defence agent; start paper review"
+                            "lab": "Analyse an attack on a defence agent"
                         },
                         {
                             "num": 7,
@@ -530,7 +525,7 @@
                                 "LLMs combined with RL"
                             ],
                             "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2310.07745\" target=\"_blank\" rel=\"noopener\">Palmer et al. survey</a>; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2505.04843\" target=\"_blank\" rel=\"noopener\">LLMs as Autonomous Cyber Defenders</a>",
-                            "lab": "Paper review seminar"
+                            "lab": "Research paper discussion"
                         }
                     ]
                 },
@@ -878,7 +873,7 @@
                 return;
             }
             chartsReady = true;
-            new Chart(document.getElementById('assessmentChart'), { type: 'doughnut', data: { labels: ['Final Exam', 'Project', 'Paper Review', 'Participation'], datasets: [{ data: [50, 35, 10, 5], backgroundColor: ['#005a8d', '#0ea5e9', '#38bdf8', '#cbd5e1'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
+            new Chart(document.getElementById('assessmentChart'), { type: 'doughnut', data: { labels: ['Final Exam', 'Project', 'Participation'], datasets: [{ data: [50, 40, 10], backgroundColor: ['#005a8d', '#0ea5e9', '#cbd5e1'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
             new Chart(document.getElementById('moduleChart'), { type: 'bar', data: { labels: courseData.modules.map(m => m.title), datasets: [{ label: 'Sessions', data: [3, 2, 2, 1, 4], backgroundColor: '#0ea5e9', borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } } } });
         }
 
