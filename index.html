@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NT2213: Reinforcement Learning for Cybersecurity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- UPDATED: Use the UMD version of Chart.js to ensure the global 'Chart' variable is defined -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: UIT Blue (Academic/Tech) -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        
+        /* UIT Blue Palette */
+        .bg-uit-primary { background-color: #005a8d; } /* Main Blue */
+        .text-uit-primary { color: #005a8d; }
+        .bg-uit-secondary { background-color: #0ea5e9; } /* Lighter Blue */
+        .bg-uit-light { background-color: #e0f2fe; }
+        .border-uit-light { border-color: #bae6fd; }
+        .hover-uit-primary:hover { background-color: #004972; }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 300px;
+        }
+
+        /* Timeline Scrollbar */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
+
+        .active-week {
+            border-left: 4px solid #005a8d;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .inactive-week {
+            border-left: 4px solid transparent;
+        }
+        .inactive-week:hover { background-color: #f1f5f9; }
+
+        /* Tab Active State */
+        .tab-active {
+            border-bottom: 2px solid #005a8d;
+            color: #005a8d;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            border-bottom: 2px solid transparent;
+            color: #64748b;
+        }
+        .tab-inactive:hover { color: #005a8d; }
+        
+        .lifecycle-step {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #e2e8f0;
+        }
+        .lifecycle-step::before {
+            content: '';
+            position: absolute;
+            left: -0.4rem;
+            top: 0.4rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            background: #fff;
+            border: 2px solid #005a8d;
+            border-radius: 50%;
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background-color: #005a8d;
+            color: white;
+            border-color: #005a8d;
+        }
+        .filter-btn:not(.active) {
+            background-color: white;
+            color: #64748b;
+            border-color: #e2e8f0;
+        }
+        .filter-btn:not(.active):hover {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="py-4 flex justify-between items-center flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                    <!-- UIT Logo -->
+                    <img src="https://en.uit.edu.vn/sites/vi/files/uit20-06.png" alt="UIT Logo" class="h-14 w-auto object-contain">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800 tracking-tight leading-none">NT2213 <span class="text-uit-primary font-light">| Reinforcement Learning for Cybersecurity</span></h1>
+                        <p class="text-sm text-slate-500 mt-1">Dr. Dang Van Huynh • VNUHCM-UIT</p>
+                    </div>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-xs font-bold text-uit-primary uppercase tracking-wider">Master's Programme</p>
+                    <p class="text-xs text-slate-400">Department of Computer Networks</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-8 mt-4 overflow-x-auto">
+                <button onclick="switchView('overview')" id="tab-overview" class="tab-active pb-3 px-1 text-sm transition-colors whitespace-nowrap">Course Overview</button>
+                <button onclick="switchView('schedule')" id="tab-schedule" class="tab-inactive pb-3 px-1 text-sm transition-colors whitespace-nowrap">Course Schedule</button>
+                <button onclick="switchView('projects')" id="tab-projects" class="tab-inactive pb-3 px-1 text-sm transition-colors whitespace-nowrap">Research Projects</button>
+                <button onclick="switchView('grading')" id="tab-grading" class="tab-inactive pb-3 px-1 text-sm transition-colors whitespace-nowrap">Grading & Analytics</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+        
+        <!-- VIEW 0: COURSE OVERVIEW -->
+        <div id="view-overview" class="animate-fade-in">
+            <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-8">
+                <div class="mb-10">
+                    <span class="bg-uit-light text-uit-primary text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Introduction</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-3">Welcome to NT2213</h2>
+                    <p class="text-slate-600 mt-4 leading-relaxed text-lg">
+                        This master's course builds the theory of Reinforcement Learning (RL) and applies it to cybersecurity, where decisions are sequential and an adversary adapts. Topics include Markov Decision Processes (MDPs), partially observable and constrained MDPs, deep RL, multi-agent RL and security games. Students model intrusion prevention, automated penetration testing, incident response and autonomous network defence as RL problems, and study attacks on RL agents themselves. The course combines lectures, research paper discussion and a research project.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10"><div class="p-4 rounded-lg border border-slate-200"><p class="text-xs font-bold text-slate-500 uppercase">Credits</p><p class="font-semibold text-slate-800 mt-1">4 (theory)</p></div><div class="p-4 rounded-lg border border-slate-200"><p class="text-xs font-bold text-slate-500 uppercase">Sessions</p><p class="font-semibold text-slate-800 mt-1">8 lectures + 4 project sessions</p></div><div class="p-4 rounded-lg border border-slate-200"><p class="text-xs font-bold text-slate-500 uppercase">Prerequisites</p><p class="font-semibold text-slate-800 mt-1">None</p></div><div class="p-4 rounded-lg border border-slate-200"><p class="text-xs font-bold text-slate-500 uppercase">Format</p><p class="font-semibold text-slate-800 mt-1">Lectures, seminar, group project</p></div></div>
+
+                <!-- CLOs -->
+                <div class="mb-10">
+                     <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-uit-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Learning Outcomes (CLOs)
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Foundations (G1.1)</h4>
+                            <p class="text-sm text-slate-600">Analyse MDPs, POMDPs and constrained MDPs, and assess when dynamic programming and TD learning converge.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Algorithms (G1.2)</h4>
+                            <p class="text-sm text-slate-600">Compare deep RL methods (DQN and variants, PPO, SAC, TD3) by architecture, stability and scalability.</p>
+                        </div>
+                         <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Security modelling (G2.1)</h4>
+                            <p class="text-sm text-slate-600">Turn a security problem into an MDP or POMDP with an explicit threat model, and justify the choice of algorithm.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Adaptive adversaries (G2.2)</h4>
+                            <p class="text-sm text-slate-600">Design solutions using robust RL, safe RL with operational constraints and multi-agent RL.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Critical review (G3.1)</h4>
+                            <p class="text-sm text-slate-600">Critique research on RL for security: modelling, baselines, variance and the gap between simulation and deployment.</p>
+                        </div>
+                        <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
+                            <h4 class="text-uit-primary font-bold mb-2">Research project (G4.1)</h4>
+                            <p class="text-sm text-slate-600">Complete a research project with baselines and repeated runs, and defend it to academic standards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- References -->
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-uit-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        Course Textbooks & References
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 p-4 rounded-lg bg-white border border-slate-100">
+                             <div class="flex-shrink-0 w-12 h-16 bg-slate-200 rounded flex items-center justify-center text-slate-400 font-bold text-xs">BOOK</div>
+                             <div>
+                                 <h4 class="font-bold text-slate-800">Reinforcement Learning: An Introduction (2nd Ed)</h4>
+                                 <p class="text-sm text-slate-500">Richard S. Sutton and Andrew G. Barto</p>
+                             </div>
+                        </li>
+                        <li class="flex gap-4 p-4 rounded-lg bg-white border border-slate-100">
+                             <div class="flex-shrink-0 w-12 h-16 bg-slate-200 rounded flex items-center justify-center text-slate-400 font-bold text-xs">BOOK</div>
+                             <div>
+                                 <h4 class="font-bold text-slate-800">Mathematical Foundations of Reinforcement Learning</h4>
+                                 <p class="text-sm text-slate-500">Shiyu Zhao (Springer, 2025)</p>
+                             </div>
+                        </li>
+                         <li class="flex gap-4 p-4 rounded-lg bg-white border border-slate-100">
+                             <div class="flex-shrink-0 w-12 h-16 bg-slate-200 rounded flex items-center justify-center text-slate-400 font-bold text-xs">BOOK</div>
+                             <div>
+                                 <h4 class="font-bold text-slate-800">Deep Reinforcement Learning for Wireless Communications and Networking</h4>
+                                 <p class="text-sm text-slate-500">Hoang et al. (IEEE Press/Wiley, 2023)</p>
+                             </div>
+                        </li>
+                         <li class="flex gap-4 p-4 rounded-lg bg-white border border-slate-100">
+                             <div class="flex-shrink-0 w-12 h-16 bg-slate-200 rounded flex items-center justify-center text-slate-400 font-bold text-xs">BOOK</div>
+                             <div>
+                                 <h4 class="font-bold text-slate-800">Multi-Agent Reinforcement Learning: Foundations and Modern Approaches</h4>
+                                 <p class="text-sm text-slate-500">Albrecht, Christianos and Schäfer (MIT Press, 2024)</p>
+                             </div>
+                        </li>
+                         <li class="flex gap-4 p-4 rounded-lg bg-white border border-slate-100">
+                             <div class="flex-shrink-0 w-12 h-16 bg-slate-200 rounded flex items-center justify-center text-slate-400 font-bold text-xs">BOOK</div>
+                             <div>
+                                 <h4 class="font-bold text-slate-800">Markov Decision Processes: Discrete Stochastic Dynamic Programming</h4>
+                                 <p class="text-sm text-slate-500">Martin L. Puterman (Wiley, 2014)</p>
+                             </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: SCHEDULE (Timeline + Detail) -->
+        <div id="view-schedule" class="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in hidden">
+            <!-- Left: Timeline -->
+            <div class="lg:col-span-4 flex flex-col gap-4 h-[calc(100vh-12rem)] sticky top-36">
+                <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm shrink-0">
+                    <h2 class="font-bold text-slate-800">Course Timeline</h2>
+                    <p class="text-xs text-slate-500">Navigate through the 12 sessions.</p>
+                </div>
+                <div class="custom-scroll overflow-y-auto pr-2 space-y-4 pb-10">
+                    <div id="syllabus-timeline"></div>
+                </div>
+            </div>
+
+            <!-- Right: Detail Panel + Project Lifecycle Instructions -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                
+                <!-- Weekly Detail Panel -->
+                <div id="detail-panel" class="bg-white rounded-xl border border-slate-200 shadow-sm min-h-[400px] transition-all duration-300">
+                    <!-- Default Landing Content (When no week selected) -->
+                    <div class="p-8 h-full flex flex-col items-center justify-center text-center text-slate-400">
+                        <svg class="w-16 h-16 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <h3 class="text-xl font-medium mb-2">Select a Session</h3>
+                        <p class="max-w-xs">Click on a session in the timeline to view its topics, reading and in-class work.</p>
+                    </div>
+                </div>
+
+                <!-- Project Lifecycle Instructions Box -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                         <div class="p-2 bg-uit-light rounded-lg text-uit-primary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                         </div>
+                         <div>
+                             <h3 class="text-xl font-bold text-slate-900">Project Lifecycle Guidelines</h3>
+                             <p class="text-xs text-slate-500">From topic registration in Session 2 to the defence in Sessions 9-12</p>
+                         </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="lifecycle-step">
+                            <h4 class="font-bold text-uit-primary text-sm uppercase mb-1">Phase 1: Proposal & Definition</h4>
+                            <p class="text-sm text-slate-600 mb-2">Teams of 2-3 register a topic in Session 2. State the <strong>threat model</strong>, <strong>state</strong>, <strong>actions</strong> and <strong>reward</strong>.</p>
+                            <span class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded">Topic registration: Session 2</span>
+                        </div>
+                        <div class="lifecycle-step">
+                            <h4 class="font-bold text-uit-primary text-sm uppercase mb-1">Phase 2: Environment Design</h4>
+                            <p class="text-sm text-slate-600 mb-2">Select or build a simulated environment. All attack experiments stay in simulation or an isolated lab, never on real systems.</p>
+                            <span class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded">Simulation or isolated lab only</span>
+                        </div>
+                        <div class="lifecycle-step">
+                            <h4 class="font-bold text-uit-primary text-sm uppercase mb-1">Phase 3: Baselines</h4>
+                            <p class="text-sm text-slate-600 mb-2">Compare against a random agent, a rule-based policy and simpler methods, all with the same information.</p>
+                        </div>
+                        <div class="lifecycle-step">
+                            <h4 class="font-bold text-uit-primary text-sm uppercase mb-1">Phase 4: Training & Evaluation</h4>
+                            <p class="text-sm text-slate-600 mb-2">Train with several random seeds, report variance and convergence, and test against changed attacker behaviour.</p>
+                        </div>
+                        <div class="lifecycle-step border-l-0 pl-8 relative">
+                            <div class="absolute left-[-0.4rem] top-1 w-3 h-3 bg-uit-primary rounded-full"></div>
+                            <h4 class="font-bold text-slate-900 text-sm uppercase mb-1">Phase 5: Final Defence</h4>
+                            <p class="text-sm text-slate-600">Each team presents for 20 minutes, followed by 10 minutes of questions. Submit the report, slides, source code and configuration.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW 2: CAPSTONE PROJECTS -->
+        <div id="view-projects" class="hidden">
+            <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Research Projects</h2>
+                        <p class="text-slate-500 text-sm mt-1">Suggested topics. Teams may also propose their own security problem.</p>
+                    </div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100" id="project-filters">
+                    <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('All', this)">All Projects</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('Penetration Testing', this)">Penetration Testing</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('Intrusion Response', this)">Intrusion Response</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('Attacks on RL', this)">Attacks on RL</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('Games & MARL', this)">Games &amp; MARL</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('6G, Edge & IoT', this)">6G, Edge &amp; IoT</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium border" onclick="filterProjects('LLM & RL', this)">LLM &amp; RL</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
+                <!-- Projects injected by JS -->
+            </div>
+        </div>
+
+        <!-- VIEW 3: GRADING & ANALYTICS -->
+        <div id="view-grading" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Chart 1 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-2">Assessment Weighting</h3>
+                    <p class="text-xs text-slate-500 mb-6">Final Grade Composition</p>
+                    <div class="chart-container">
+                        <canvas id="assessmentChart"></canvas>
+                    </div>
+                </div>
+                <!-- Chart 2 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-2">Course Focus Area</h3>
+                    <p class="text-xs text-slate-500 mb-6">Sessions per Module</p>
+                    <div class="chart-container">
+                        <canvas id="moduleChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Table -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+                    <h3 class="font-bold text-slate-800">Detailed Assessment Criteria</h3>
+                </div>
+                <div class="p-6 overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                            <tr>
+                                <th class="px-6 py-3">Component</th>
+                                <th class="px-6 py-3">Weight</th>
+                                <th class="px-6 py-3">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-white border-b hover:bg-slate-50">
+                                <td class="px-6 py-4 font-medium text-slate-900">Final Exam</td>
+                                <td class="px-6 py-4">50%</td>
+                                <td class="px-6 py-4">Written exam: theory, solution design and problem solving</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-slate-50">
+                                <td class="px-6 py-4 font-medium text-slate-900">Research Project</td>
+                                <td class="px-6 py-4">35%</td>
+                                <td class="px-6 py-4">Report, source code, slides and defence</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-slate-50">
+                                <td class="px-6 py-4 font-medium text-slate-900">Paper Review</td>
+                                <td class="px-6 py-4">10%</td>
+                                <td class="px-6 py-4">Individual two-page critique of one research paper</td>
+                            </tr>
+                            <tr class="bg-white border-b hover:bg-slate-50">
+                                <td class="px-6 py-4 font-medium text-slate-900">Participation</td>
+                                <td class="px-6 py-4">5%</td>
+                                <td class="px-6 py-4">Attendance and discussion</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
+                
+                <!-- 1. Course Identity (Left) -->
+                <div class="flex flex-col items-center md:items-start">
+                    <p class="text-2xl font-bold text-uit-primary tracking-tight">NT2213</p>
+                    <p class="text-sm font-medium text-slate-600 italic mt-1">"Learning to defend against adversaries that learn."</p>
+                    <p class="text-xs text-slate-400 mt-2">© 2026 VNUHCM-UIT</p>
+                </div>
+
+                <!-- 2. UIT Banner (Center) -->
+                <div class="flex justify-center">
+                    <img src="https://en.uit.edu.vn/sites/vi/files/banner_en.png" alt="UIT Banner" class="h-auto max-h-32 w-auto object-contain">
+                </div>
+
+                <!-- 3. Instructor Info (Right) -->
+                <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                    <p class="font-bold text-slate-800 text-lg">Dr. Dang Van Huynh</p>
+                    <p class="text-sm text-slate-500">Dept. of Computer Networks</p>
+                    <p class="text-sm text-slate-500">Faculty of Computer Networks & Comm.</p>
+                    <a href="mailto:danghv@uit.edu.vn" class="text-sm text-uit-primary hover:underline font-medium mt-1">danghv@uit.edu.vn</a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // --- Data ---
+        const courseData = {
+            "modules": [
+                {
+                    "id": 1,
+                    "title": "Foundations",
+                    "weeks": [
+                        {
+                            "num": 1,
+                            "title": "RL for Security & MDPs",
+                            "theory": [
+                                "Sequential decisions against an adversary",
+                                "MDPs, value functions and Bellman equations",
+                                "Modelling attack and defence as states, actions and rewards",
+                                "When RL is the wrong tool"
+                            ],
+                            "reading": "Sutton & Barto Ch. 3-4; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2602.08690\" target=\"_blank\" rel=\"noopener\">SoK: Pitfalls of DRL for Cybersecurity</a>",
+                            "lab": "Model an attack scenario as an MDP"
+                        },
+                        {
+                            "num": 2,
+                            "title": "POMDPs & Constrained MDPs",
+                            "theory": [
+                                "Belief states when the attacker is hidden",
+                                "Intrusion prevention as optimal stopping",
+                                "Constrained MDPs and Lagrangian relaxation"
+                            ],
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2111.00289\" target=\"_blank\" rel=\"noopener\">Hammar & Stadler, Intrusion Prevention through Optimal Stopping</a>",
+                            "lab": "Belief update exercise; register project topic"
+                        },
+                        {
+                            "num": 3,
+                            "title": "TD Learning & Convergence",
+                            "theory": [
+                                "TD(λ) and eligibility traces",
+                                "Convergence of Q-learning and SARSA",
+                                "Linear function approximation and stability",
+                                "Application: IDS alert thresholds"
+                            ],
+                            "reading": "Zhao Ch. 6-8",
+                            "lab": "Q-learning for an alert threshold"
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "title": "Deep RL",
+                    "weeks": [
+                        {
+                            "num": 4,
+                            "title": "DQN & Automated Penetration Testing",
+                            "theory": [
+                                "Replay buffer, target network and overestimation",
+                                "Double DQN, Dueling DQN and prioritised replay",
+                                "Sparse rewards, large action spaces and action masking"
+                            ],
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2305.17246\" target=\"_blank\" rel=\"noopener\">NASimEmu</a>",
+                            "lab": "Discuss the original DQN paper and NASim/NASimEmu"
+                        },
+                        {
+                            "num": 5,
+                            "title": "Policy Gradient under Partial Observability",
+                            "theory": [
+                                "REINFORCE and A2C/A3C",
+                                "TRPO and PPO",
+                                "Augmented observations and recurrent policies",
+                                "Overview of SAC and TD3"
+                            ],
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2509.20008\" target=\"_blank\" rel=\"noopener\">Robust Penetration-Testing Policies under Partial Observability</a>",
+                            "lab": "Compare PPO variants"
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "title": "Adversarial & Multi-Agent RL",
+                    "weeks": [
+                        {
+                            "num": 6,
+                            "title": "Robust & Safe RL",
+                            "theory": [
+                                "Attacks on RL: observation noise, reward poisoning, backdoors",
+                                "Minimax robustness and defences",
+                                "Safe RL and Constrained Policy Optimization (CPO)",
+                                "Incident response with service-disruption limits"
+                            ],
+                            "reading": "Hoang et al. Section 9.1; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2403.00420\" target=\"_blank\" rel=\"noopener\">Schott et al. survey</a>",
+                            "lab": "Analyse an attack on a defence agent; start paper review"
+                        },
+                        {
+                            "num": 7,
+                            "title": "Security Games & MARL",
+                            "theory": [
+                                "Markov games, Nash and Stackelberg equilibria",
+                                "Red versus Blue and self-play",
+                                "MADDPG, QMIX and MAPPO"
+                            ],
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2505.19837\" target=\"_blank\" rel=\"noopener\">MARL in Cybersecurity survey</a>",
+                            "lab": "Discuss the <a class=\"text-uit-primary underline\" href=\"https://github.com/cage-challenge/cage-challenge-4\" target=\"_blank\" rel=\"noopener\">CAGE Challenge 4</a> scenario"
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "title": "Research Frontiers",
+                    "weeks": [
+                        {
+                            "num": 8,
+                            "title": "Autonomous Cyber Defence",
+                            "theory": [
+                                "Evaluation: baselines, variance and environment complexity",
+                                "From simulation to deployment; digital twins as testbeds",
+                                "Security of 6G and edge computing",
+                                "LLMs combined with RL"
+                            ],
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2310.07745\" target=\"_blank\" rel=\"noopener\">Palmer et al. survey</a>; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2505.04843\" target=\"_blank\" rel=\"noopener\">LLMs as Autonomous Cyber Defenders</a>",
+                            "lab": "Paper review seminar"
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "title": "Project Defence",
+                    "weeks": [
+                        {
+                            "num": 9,
+                            "title": "Project Presentation 1",
+                            "theory": [
+                                "20-minute presentation",
+                                "10-minute questions"
+                            ],
+                            "reading": "See Lifecycle Guidelines",
+                            "lab": "Project defence"
+                        },
+                        {
+                            "num": 10,
+                            "title": "Project Presentation 2",
+                            "theory": [
+                                "20-minute presentation",
+                                "10-minute questions"
+                            ],
+                            "reading": "See Lifecycle Guidelines",
+                            "lab": "Project defence"
+                        },
+                        {
+                            "num": 11,
+                            "title": "Project Presentation 3",
+                            "theory": [
+                                "20-minute presentation",
+                                "10-minute questions"
+                            ],
+                            "reading": "See Lifecycle Guidelines",
+                            "lab": "Project defence"
+                        },
+                        {
+                            "num": 12,
+                            "title": "Project Presentation 4",
+                            "theory": [
+                                "20-minute presentation",
+                                "10-minute questions",
+                                "Course wrap-up and research directions"
+                            ],
+                            "reading": "See Lifecycle Guidelines",
+                            "lab": "Project defence"
+                        }
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "title": "Penetration Testing with Action Masking",
+                    "desc": "Train a DQN agent to compromise target hosts in a simulated network and measure how masking invalid actions changes learning speed.",
+                    "tools": [
+                        "NASim",
+                        "PyTorch"
+                    ],
+                    "domain": "Penetration Testing"
+                },
+                {
+                    "title": "Generalising to Unseen Networks",
+                    "desc": "Train a penetration-testing agent on random topologies and test it on networks it has never seen.",
+                    "tools": [
+                        "NASimEmu",
+                        "PyTorch"
+                    ],
+                    "domain": "Penetration Testing"
+                },
+                {
+                    "title": "Partial Observability in Pentesting",
+                    "desc": "Compare frame stacking, observation augmentation and recurrent PPO when the agent sees only part of the network.",
+                    "tools": [
+                        "NASim",
+                        "Gymnasium"
+                    ],
+                    "domain": "Penetration Testing"
+                },
+                {
+                    "title": "Lateral Movement Analysis",
+                    "desc": "Study how an RL attacker moves through a simulated enterprise network and which defences slow it down.",
+                    "tools": [
+                        "CyberBattleSim",
+                        "Python"
+                    ],
+                    "domain": "Penetration Testing"
+                },
+                {
+                    "title": "Intrusion Prevention as Optimal Stopping",
+                    "desc": "Learn when to trigger a defensive action from noisy alerts, and compare with a fixed threshold policy.",
+                    "tools": [
+                        "Gymnasium",
+                        "Python"
+                    ],
+                    "domain": "Intrusion Response"
+                },
+                {
+                    "title": "Adaptive IDS Alert Triage",
+                    "desc": "Prioritise alerts under a limited analyst budget, and test whether RL beats a contextual bandit.",
+                    "tools": [
+                        "Gymnasium",
+                        "Python"
+                    ],
+                    "domain": "Intrusion Response"
+                },
+                {
+                    "title": "Incident Response with Service Constraints",
+                    "desc": "Use constrained RL to contain an attack while keeping service disruption below a set limit.",
+                    "tools": [
+                        "CybORG",
+                        "PyTorch"
+                    ],
+                    "domain": "Intrusion Response"
+                },
+                {
+                    "title": "Dynamic Honeypot Placement",
+                    "desc": "Place decoys over time to delay an attacker and gather information at low cost.",
+                    "tools": [
+                        "CybORG",
+                        "Python"
+                    ],
+                    "domain": "Intrusion Response"
+                },
+                {
+                    "title": "Observation Attacks on a Defence Agent",
+                    "desc": "Perturb what a trained defence agent observes, measure the damage, then harden it with adversarial training.",
+                    "tools": [
+                        "CybORG",
+                        "PyTorch"
+                    ],
+                    "domain": "Attacks on RL"
+                },
+                {
+                    "title": "Reward Poisoning and Detection",
+                    "desc": "Corrupt the reward signal during training and design a method to detect the manipulation.",
+                    "tools": [
+                        "Gymnasium",
+                        "PyTorch"
+                    ],
+                    "domain": "Attacks on RL"
+                },
+                {
+                    "title": "Backdoors in RL Policies",
+                    "desc": "Insert a trigger into a policy in simulation and evaluate methods that reveal or remove it.",
+                    "tools": [
+                        "Gymnasium",
+                        "PyTorch"
+                    ],
+                    "domain": "Attacks on RL"
+                },
+                {
+                    "title": "Red versus Blue Self-Play",
+                    "desc": "Train attacker and defender together and test the defender against attackers it did not train with.",
+                    "tools": [
+                        "CybORG",
+                        "PyTorch"
+                    ],
+                    "domain": "Games & MARL"
+                },
+                {
+                    "title": "Cooperative Network Defence",
+                    "desc": "Compare independent and centrally trained agents that defend separate network segments.",
+                    "tools": [
+                        "CAGE Challenge 4",
+                        "PyTorch"
+                    ],
+                    "domain": "Games & MARL"
+                },
+                {
+                    "title": "Stackelberg Patrol for Network Monitoring",
+                    "desc": "Allocate limited monitoring resources against an attacker who observes the defender's strategy.",
+                    "tools": [
+                        "PettingZoo",
+                        "Python"
+                    ],
+                    "domain": "Games & MARL"
+                },
+                {
+                    "title": "Anti-Jamming for Wireless Links",
+                    "desc": "Learn channel and power choices against an adaptive jammer, with random hopping as the baseline.",
+                    "tools": [
+                        "Gymnasium",
+                        "NumPy"
+                    ],
+                    "domain": "6G, Edge & IoT"
+                },
+                {
+                    "title": "DDoS Mitigation at the Edge",
+                    "desc": "Decide which flows to filter or limit at edge nodes while protecting legitimate traffic.",
+                    "tools": [
+                        "Mininet",
+                        "PyTorch"
+                    ],
+                    "domain": "6G, Edge & IoT"
+                },
+                {
+                    "title": "Digital Twin as a Security Testbed",
+                    "desc": "Train a response policy in a digital twin and measure the loss when the real network differs from it.",
+                    "tools": [
+                        "Mininet",
+                        "Python"
+                    ],
+                    "domain": "6G, Edge & IoT"
+                },
+                {
+                    "title": "LLM-Guided RL Defence",
+                    "desc": "Use a language model to suggest actions or shape rewards, and compare cost and performance with RL alone.",
+                    "tools": [
+                        "CybORG",
+                        "LLM API"
+                    ],
+                    "domain": "LLM & RL"
+                }
+            ]
+        };
+
+        // --- Logic ---
+        
+        function initApp() {
+            renderTimeline();
+            renderProjects('All'); // Default
+            // Start on Overview tab
+            switchView('overview');
+        }
+
+        // 1. Navigation
+        function switchView(viewName) {
+            ['overview', 'schedule', 'projects', 'grading'].forEach(v => {
+                const view = document.getElementById(`view-${v}`);
+                const tab = document.getElementById(`tab-${v}`);
+                if (view && tab) {
+                    view.classList.add('hidden');
+                    tab.classList.replace('tab-active', 'tab-inactive');
+                }
+            });
+            const view = document.getElementById(`view-${viewName}`);
+            const tab = document.getElementById(`tab-${viewName}`);
+            if (view && tab) {
+                view.classList.remove('hidden');
+                tab.classList.replace('tab-inactive', 'tab-active');
+                // Draw charts only once their tab is visible, so they get the right size
+                if (viewName === 'grading') initCharts();
+            }
+        }
+
+        // 2. Schedule Render
+        function renderTimeline() {
+            const container = document.getElementById('syllabus-timeline');
+            courseData.modules.forEach(mod => {
+                const modEl = document.createElement('div');
+                modEl.className = "mb-6";
+                modEl.innerHTML = `<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">Module ${mod.id}: ${mod.title}</h3>`;
+                mod.weeks.forEach(week => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3 rounded-lg mb-2 transition-all duration-200 inactive-week group border border-slate-100";
+                    btn.innerHTML = `<div class="flex justify-between items-center mb-1"><span class="text-xs font-bold text-uit-primary bg-uit-light px-2 py-0.5 rounded">Session ${week.num}</span></div><h4 class="font-semibold text-slate-700 text-sm group-hover:text-uit-primary">${week.title}</h4>`;
+                    btn.onclick = () => showWeekDetail(week, mod.title, btn);
+                    modEl.appendChild(btn);
+                });
+                container.appendChild(modEl);
+            });
+        }
+
+        function showWeekDetail(week, modTitle, btn) {
+            document.querySelectorAll('.active-week').forEach(el => { el.classList.remove('active-week'); el.classList.add('inactive-week'); });
+            btn.classList.remove('inactive-week'); btn.classList.add('active-week');
+            const panel = document.getElementById('detail-panel');
+            panel.style.opacity = '0';
+            setTimeout(() => {
+                panel.innerHTML = `
+                    <div class="p-8 h-full relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none"><span class="text-9xl font-bold text-slate-900">${week.num}</span></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-4"><span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded">Module</span><span class="text-slate-500 text-sm font-medium uppercase">${modTitle}</span></div>
+                            <h2 class="text-3xl font-bold text-slate-800 mb-6">${week.title}</h2>
+                            <div class="space-y-6">
+                                <div><h3 class="font-bold text-uit-primary mb-2 flex items-center gap-2">Topics</h3><ul class="list-disc pl-5 space-y-1 text-slate-600">${week.theory.map(t => `<li>${t}</li>`).join('')}</ul></div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                                    <div class="bg-orange-50 p-4 rounded border border-orange-100"><span class="text-xs font-bold text-orange-600 uppercase">Reading</span><p class="text-slate-800 font-medium">${week.reading}</p></div>
+                                    <div class="bg-blue-50 p-4 rounded border border-blue-100"><span class="text-xs font-bold text-blue-600 uppercase">In class / Deliverable</span><p class="text-slate-800 font-medium">${week.lab}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                panel.style.opacity = '1';
+            }, 150);
+        }
+
+        // 3. Project Filter Logic
+        function getDomainStyle(domain) {
+            const styles = {
+                "Penetration Testing": 'bg-purple-100 text-purple-700 border-purple-200',
+                "Intrusion Response": 'bg-blue-100 text-blue-700 border-blue-200',
+                "Attacks on RL": 'bg-red-100 text-red-700 border-red-200',
+                "Games & MARL": 'bg-orange-100 text-orange-700 border-orange-200',
+                "6G, Edge & IoT": 'bg-cyan-100 text-cyan-700 border-cyan-200',
+                "LLM & RL": 'bg-teal-100 text-teal-700 border-teal-200'
+            };
+            return styles[domain] || 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+
+        function filterProjects(category, btnElement) {
+            // Update UI
+            if (btnElement) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+            renderProjects(category);
+        }
+
+        function renderProjects(category) {
+            const container = document.getElementById('project-grid');
+            container.innerHTML = ''; // Clear existing
+            
+            const filtered = category === 'All' 
+                ? courseData.projects 
+                : courseData.projects.filter(p => p.domain === category);
+
+            filtered.forEach(p => {
+                const domainStyle = getDomainStyle(p.domain);
+                const card = document.createElement('div');
+                card.className = "bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition group flex flex-col h-full animate-fade-in";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="${domainStyle} text-xs font-bold px-2 py-1 rounded border">${p.domain}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2 leading-tight">${p.title}</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed flex-grow">${p.desc}</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-slate-50">
+                        ${p.tools.map(t => `<span class="text-xs bg-slate-50 text-slate-500 px-2 py-1 rounded border border-slate-100">${t}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 4. Charts
+        let chartsReady = false;
+        function initCharts() {
+            if (chartsReady) return;
+            // Check if Chart is defined before attempting to use it
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js library is not loaded.');
+                return;
+            }
+            chartsReady = true;
+            new Chart(document.getElementById('assessmentChart'), { type: 'doughnut', data: { labels: ['Final Exam', 'Project', 'Paper Review', 'Participation'], datasets: [{ data: [50, 35, 10, 5], backgroundColor: ['#005a8d', '#0ea5e9', '#38bdf8', '#cbd5e1'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
+            new Chart(document.getElementById('moduleChart'), { type: 'bar', data: { labels: courseData.modules.map(m => m.title), datasets: [{ label: 'Sessions', data: [3, 2, 2, 1, 4], backgroundColor: '#0ea5e9', borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } }, x: { grid: { display: false } } } } });
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
