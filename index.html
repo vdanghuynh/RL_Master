@@ -137,7 +137,7 @@
                     <span class="bg-uit-light text-uit-primary text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Introduction</span>
                     <h2 class="text-3xl font-bold text-slate-900 mt-3">Welcome to NT2213</h2>
                     <p class="text-slate-600 mt-4 leading-relaxed text-lg">
-                        This master's course builds the theory of Reinforcement Learning (RL) and applies it to cybersecurity, where decisions are sequential and an adversary adapts. Topics include Markov Decision Processes (MDPs), partially observable and constrained MDPs, deep RL, multi-agent RL and security games. Students model intrusion prevention, automated penetration testing, incident response and autonomous network defence as RL problems, and study attacks on RL agents themselves. The course combines lectures, research paper discussion and a research project.
+                        This master's course teaches the foundations of Reinforcement Learning (RL) and prepares students to apply them to cybersecurity. Lectures cover Markov Decision Processes (MDPs), partially observable and constrained MDPs, convergence, deep RL, robust RL, multi-agent RL and evaluation, using one simple running example throughout. Cybersecurity applications are studied in the course project: each team chooses its own security problem, builds an RL solution and defends it in the project sessions.
                     </p>
                 </div>
 
@@ -159,20 +159,20 @@
                             <p class="text-sm text-slate-600">Compare deep RL methods (DQN and variants, PPO, SAC, TD3) by architecture, stability and scalability.</p>
                         </div>
                          <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
-                            <h4 class="text-uit-primary font-bold mb-2">Security modelling (G2.1)</h4>
-                            <p class="text-sm text-slate-600">Turn a security problem into an MDP or POMDP with an explicit threat model, and justify the choice of algorithm.</p>
+                            <h4 class="text-uit-primary font-bold mb-2">Modelling (G2.1)</h4>
+                            <p class="text-sm text-slate-600">Formulate a sequential decision problem as an MDP or POMDP, and justify the choice of algorithm.</p>
                         </div>
                         <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
-                            <h4 class="text-uit-primary font-bold mb-2">Adaptive adversaries (G2.2)</h4>
-                            <p class="text-sm text-slate-600">Design solutions using robust RL, safe RL with operational constraints and multi-agent RL.</p>
+                            <h4 class="text-uit-primary font-bold mb-2">Advanced methods (G2.2)</h4>
+                            <p class="text-sm text-slate-600">Design and analyse solutions using robust RL, safe RL with constraints and multi-agent RL.</p>
                         </div>
                         <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
                             <h4 class="text-uit-primary font-bold mb-2">Critical review (G3.1)</h4>
-                            <p class="text-sm text-slate-600">Critique research on RL for security: modelling, baselines, variance and the gap between simulation and deployment.</p>
+                            <p class="text-sm text-slate-600">Critique RL research: modelling, baselines, variance and the gap between simulation and deployment.</p>
                         </div>
                         <div class="p-5 bg-slate-50 rounded-lg border border-slate-100 hover:border-uit-light transition">
                             <h4 class="text-uit-primary font-bold mb-2">Research project (G4.1)</h4>
-                            <p class="text-sm text-slate-600">Complete a research project with baselines and repeated runs, and defend it to academic standards.</p>
+                            <p class="text-sm text-slate-600">Apply RL to a cybersecurity problem, with a threat model, baselines and repeated runs, and defend it to academic standards.</p>
                         </div>
                     </div>
                 </div>
@@ -298,7 +298,7 @@
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-900">Research Projects</h2>
-                        <p class="text-slate-500 text-sm mt-1">Suggested topics. Teams may also propose their own security problem.</p>
+                        <p class="text-slate-500 text-sm mt-1">The project is where RL meets cybersecurity. Choose a suggested topic or propose your own security problem.</p>
                     </div>
                 </div>
 
@@ -316,6 +316,23 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid">
                 <!-- Projects injected by JS -->
+            </div>
+
+            <!-- Project reading -->
+            <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mt-8">
+                <h3 class="text-xl font-bold text-slate-900">Project Reading</h3>
+                <p class="text-slate-500 text-sm mt-1 mb-4">Starting points for choosing and framing a security problem.</p>
+                <ul class="space-y-3">
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2602.08690" target="_blank" rel="noopener">SoK: The Pitfalls of Deep RL for Cybersecurity</a><p class="text-sm text-slate-500">Read first: common mistakes in modelling and evaluation</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2310.07745" target="_blank" rel="noopener">Deep RL for Autonomous Cyber Operations: A Survey</a><p class="text-sm text-slate-500">Overview of problems and simulation environments</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2111.00289" target="_blank" rel="noopener">Intrusion Prevention through Optimal Stopping</a><p class="text-sm text-slate-500">Intrusion response</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2305.17246" target="_blank" rel="noopener">NASimEmu: Network Attack Simulator and Emulator</a><p class="text-sm text-slate-500">Penetration testing</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2509.20008" target="_blank" rel="noopener">Learning Robust Penetration-Testing Policies under Partial Observability</a><p class="text-sm text-slate-500">Penetration testing</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2403.00420" target="_blank" rel="noopener">Robust Deep RL Through Adversarial Attacks and Training: A Survey</a><p class="text-sm text-slate-500">Attacks on RL</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2505.19837" target="_blank" rel="noopener">Multi-Agent RL in Cybersecurity: From Fundamentals to Applications</a><p class="text-sm text-slate-500">Games and MARL</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://github.com/cage-challenge/cage-challenge-4" target="_blank" rel="noopener">CAGE Challenge 4</a><p class="text-sm text-slate-500">Multi-agent network defence environment</p></li>
+                    <li><a class="text-uit-primary font-medium hover:underline" href="https://arxiv.org/abs/2505.04843" target="_blank" rel="noopener">Large Language Models are Autonomous Cyber Defenders</a><p class="text-sm text-slate-500">LLM and RL</p></li>
+                </ul>
             </div>
         </div>
 
@@ -386,7 +403,7 @@
                 <!-- 1. Course Identity (Left) -->
                 <div class="flex flex-col items-center md:items-start">
                     <p class="text-2xl font-bold text-uit-primary tracking-tight">NT2213</p>
-                    <p class="text-sm font-medium text-slate-600 italic mt-1">"Learning to defend against adversaries that learn."</p>
+                    <p class="text-sm font-medium text-slate-600 italic mt-1">"RL foundations in the lectures, cybersecurity in the projects."</p>
                     <p class="text-xs text-slate-400 mt-2">© 2026 VNUHCM-UIT</p>
                 </div>
 
@@ -418,25 +435,25 @@
                     "weeks": [
                         {
                             "num": 1,
-                            "title": "RL for Security & MDPs",
+                            "title": "Foundations of RL",
                             "theory": [
-                                "Sequential decisions against an adversary",
-                                "MDPs, value functions and Bellman equations",
-                                "Modelling attack and defence as states, actions and rewards",
-                                "When RL is the wrong tool"
+                                "Sequential decisions and the running example",
+                                "MDPs: states, actions, rewards and transitions",
+                                "Value functions, Bellman equations and value iteration",
+                                "Classes of algorithms, and when RL is the wrong tool"
                             ],
-                            "reading": "Sutton & Barto Ch. 3-4; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2602.08690\" target=\"_blank\" rel=\"noopener\">SoK: Pitfalls of DRL for Cybersecurity</a>",
-                            "lab": "Model an attack scenario as an MDP"
+                            "reading": "Sutton & Barto Ch. 3-4; Zhao Ch. 1-4",
+                            "lab": "Model the running example as an MDP"
                         },
                         {
                             "num": 2,
                             "title": "POMDPs & Constrained MDPs",
                             "theory": [
-                                "Belief states when the attacker is hidden",
-                                "Intrusion prevention as optimal stopping",
-                                "Constrained MDPs and Lagrangian relaxation"
+                                "Partial observability and belief states",
+                                "Constrained MDPs and Lagrangian relaxation",
+                                "Introduction to continuous-time MDPs"
                             ],
-                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2111.00289\" target=\"_blank\" rel=\"noopener\">Hammar & Stadler, Intrusion Prevention through Optimal Stopping</a>",
+                            "reading": "Sutton & Barto Section 17.3",
                             "lab": "Belief update exercise; register project topic"
                         },
                         {
@@ -444,12 +461,11 @@
                             "title": "TD Learning & Convergence",
                             "theory": [
                                 "TD(λ) and eligibility traces",
-                                "Convergence of Q-learning and SARSA",
-                                "Linear function approximation and stability",
-                                "Application: IDS alert thresholds"
+                                "SARSA, Q-learning and their convergence",
+                                "Linear function approximation and stability"
                             ],
                             "reading": "Zhao Ch. 6-8",
-                            "lab": "Q-learning for an alert threshold"
+                            "lab": "Compare SARSA and Q-learning on the running example"
                         }
                     ]
                 },
@@ -459,73 +475,73 @@
                     "weeks": [
                         {
                             "num": 4,
-                            "title": "DQN & Automated Penetration Testing",
+                            "title": "Deep Q-Networks",
                             "theory": [
                                 "Replay buffer, target network and overestimation",
                                 "Double DQN, Dueling DQN and prioritised replay",
                                 "Sparse rewards, large action spaces and action masking"
                             ],
-                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2305.17246\" target=\"_blank\" rel=\"noopener\">NASimEmu</a>",
-                            "lab": "Discuss the original DQN paper and NASim/NASimEmu"
+                            "reading": "Zhao Section 8.4; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2006.14171\" target=\"_blank\" rel=\"noopener\">Invalid Action Masking</a>",
+                            "lab": "Discuss the original DQN paper"
                         },
                         {
                             "num": 5,
-                            "title": "Policy Gradient under Partial Observability",
+                            "title": "Policy Gradient & Actor-Critic",
                             "theory": [
-                                "REINFORCE and A2C/A3C",
+                                "Policy gradient theorem, REINFORCE and A2C/A3C",
                                 "TRPO and PPO",
-                                "Augmented observations and recurrent policies",
+                                "Recurrent policies under partial observability",
                                 "Overview of SAC and TD3"
                             ],
-                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2509.20008\" target=\"_blank\" rel=\"noopener\">Robust Penetration-Testing Policies under Partial Observability</a>",
-                            "lab": "Compare PPO variants"
+                            "reading": "Zhao Ch. 9-10; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1707.06347\" target=\"_blank\" rel=\"noopener\">PPO paper</a>",
+                            "lab": "Compare PPO, TRPO and SAC"
                         }
                     ]
                 },
                 {
                     "id": 3,
-                    "title": "Adversarial & Multi-Agent RL",
+                    "title": "Robust & Multi-Agent RL",
                     "weeks": [
                         {
                             "num": 6,
-                            "title": "Robust & Safe RL",
+                            "title": "Robust & Constrained RL",
                             "theory": [
-                                "Attacks on RL: observation noise, reward poisoning, backdoors",
-                                "Minimax robustness and defences",
+                                "Minimax robustness and model uncertainty",
+                                "Corrupted observations and rewards",
                                 "Safe RL and Constrained Policy Optimization (CPO)",
-                                "Incident response with service-disruption limits"
+                                "Reward shaping"
                             ],
-                            "reading": "Hoang et al. Section 9.1; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2403.00420\" target=\"_blank\" rel=\"noopener\">Schott et al. survey</a>",
-                            "lab": "Analyse an attack on a defence agent"
+                            "reading": "Hoang et al. Section 9.1; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1705.10528\" target=\"_blank\" rel=\"noopener\">CPO paper</a>",
+                            "lab": "Discuss the CPO paper"
                         },
                         {
                             "num": 7,
-                            "title": "Security Games & MARL",
+                            "title": "Markov Games & Multi-Agent RL",
                             "theory": [
                                 "Markov games, Nash and Stackelberg equilibria",
-                                "Red versus Blue and self-play",
+                                "Cooperation, competition and self-play",
                                 "MADDPG, QMIX and MAPPO"
                             ],
-                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2505.19837\" target=\"_blank\" rel=\"noopener\">MARL in Cybersecurity survey</a>",
-                            "lab": "Discuss the <a class=\"text-uit-primary underline\" href=\"https://github.com/cage-challenge/cage-challenge-4\" target=\"_blank\" rel=\"noopener\">CAGE Challenge 4</a> scenario"
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://marl-book.com/\" target=\"_blank\" rel=\"noopener\">Albrecht et al., Multi-Agent RL</a>",
+                            "lab": "Analyse the running example with several agents"
                         }
                     ]
                 },
                 {
                     "id": 4,
-                    "title": "Research Frontiers",
+                    "title": "Evaluation & Frontiers",
                     "weeks": [
                         {
                             "num": 8,
-                            "title": "Autonomous Cyber Defence",
+                            "title": "Evaluation & Open Directions",
                             "theory": [
-                                "Evaluation: baselines, variance and environment complexity",
-                                "From simulation to deployment; digital twins as testbeds",
-                                "Security of 6G and edge computing",
-                                "LLMs combined with RL"
+                                "Baselines, variance, repeated runs and reproducibility",
+                                "From simulation to deployment",
+                                "LLMs and foundation models combined with RL",
+                                "Course summary and project guidance"
                             ],
-                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2310.07745\" target=\"_blank\" rel=\"noopener\">Palmer et al. survey</a>; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2505.04843\" target=\"_blank\" rel=\"noopener\">LLMs as Autonomous Cyber Defenders</a>",
-                            "lab": "Research paper discussion"
+                            "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1709.06560\" target=\"_blank\" rel=\"noopener\">Deep Reinforcement Learning that Matters</a>",
+                            "lab": "Research paper discussion; project consultation"
                         }
                     ]
                 },
@@ -537,7 +553,7 @@
                             "num": 9,
                             "title": "Project Presentation 1",
                             "theory": [
-                                "20-minute presentation",
+                                "20-minute presentation of the team's cybersecurity application",
                                 "10-minute questions"
                             ],
                             "reading": "See Lifecycle Guidelines",
@@ -547,7 +563,7 @@
                             "num": 10,
                             "title": "Project Presentation 2",
                             "theory": [
-                                "20-minute presentation",
+                                "20-minute presentation of the team's cybersecurity application",
                                 "10-minute questions"
                             ],
                             "reading": "See Lifecycle Guidelines",
@@ -557,7 +573,7 @@
                             "num": 11,
                             "title": "Project Presentation 3",
                             "theory": [
-                                "20-minute presentation",
+                                "20-minute presentation of the team's cybersecurity application",
                                 "10-minute questions"
                             ],
                             "reading": "See Lifecycle Guidelines",
@@ -567,7 +583,7 @@
                             "num": 12,
                             "title": "Project Presentation 4",
                             "theory": [
-                                "20-minute presentation",
+                                "20-minute presentation of the team's cybersecurity application",
                                 "10-minute questions",
                                 "Course wrap-up and research directions"
                             ],
