@@ -137,7 +137,7 @@
                     <span class="bg-uit-light text-uit-primary text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Introduction</span>
                     <h2 class="text-3xl font-bold text-slate-900 mt-3">Welcome to NT2213</h2>
                     <p class="text-slate-600 mt-4 leading-relaxed text-lg">
-                        This master's course teaches the foundations of Reinforcement Learning (RL) and prepares students to apply them to cybersecurity. Lectures cover Markov Decision Processes (MDPs), partially observable and constrained MDPs, convergence, deep RL, robust RL, multi-agent RL and evaluation, using one simple running example throughout. Cybersecurity applications are studied in the course project: each team chooses its own security problem, builds an RL solution and defends it in the project sessions.
+                        This master's course teaches the foundations of Reinforcement Learning (RL) and prepares students to apply them to cybersecurity. Lectures cover Markov Decision Processes (MDPs), partially observable and constrained MDPs, convergence, deep RL, robust RL, multi-agent RL and evaluation, using one simple running example throughout: routing packets safely through a small network under attack. Cybersecurity applications are studied in the course project: each team chooses its own security problem, builds an RL solution and defends it in the project sessions.
                     </p>
                 </div>
 
@@ -437,10 +437,11 @@
                             "num": 1,
                             "title": "Foundations of RL",
                             "theory": [
-                                "Sequential decisions and the running example",
+                                "Sequential decisions and the running example: safe packet routing",
                                 "MDPs: states, actions, rewards and transitions",
                                 "Value functions, Bellman equations and value iteration",
-                                "Classes of algorithms, and when RL is the wrong tool"
+                                "Classes of algorithms, and when RL is the wrong tool",
+                                "Running example: the drop probability is known, compute the best route"
                             ],
                             "reading": "Sutton & Barto Ch. 3-4; Zhao Ch. 1-4",
                             "lab": "Model the running example as an MDP"
@@ -451,7 +452,8 @@
                             "theory": [
                                 "Partial observability and belief states",
                                 "Constrained MDPs and Lagrangian relaxation",
-                                "Introduction to continuous-time MDPs"
+                                "Introduction to continuous-time MDPs",
+                                "Running example: attacks on a link are hidden, and delay has a limit"
                             ],
                             "reading": "Sutton & Barto Section 17.3",
                             "lab": "Belief update exercise; register project topic"
@@ -462,7 +464,8 @@
                             "theory": [
                                 "TD(λ) and eligibility traces",
                                 "SARSA, Q-learning and their convergence",
-                                "Linear function approximation and stability"
+                                "Linear function approximation and stability",
+                                "Running example: the drop probability is unknown, learn from packets sent"
                             ],
                             "reading": "Zhao Ch. 6-8",
                             "lab": "Compare SARSA and Q-learning on the running example"
@@ -479,7 +482,8 @@
                             "theory": [
                                 "Replay buffer, target network and overestimation",
                                 "Double DQN, Dueling DQN and prioritised replay",
-                                "Sparse rewards, large action spaces and action masking"
+                                "Sparse rewards, large action spaces and action masking",
+                                "Running example: the network is too large for a table"
                             ],
                             "reading": "Zhao Section 8.4; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/2006.14171\" target=\"_blank\" rel=\"noopener\">Invalid Action Masking</a>",
                             "lab": "Discuss the original DQN paper"
@@ -491,7 +495,8 @@
                                 "Policy gradient theorem, REINFORCE and A2C/A3C",
                                 "TRPO and PPO",
                                 "Recurrent policies under partial observability",
-                                "Overview of SAC and TD3"
+                                "Overview of SAC and TD3",
+                                "Running example: learn the probability of choosing each link"
                             ],
                             "reading": "Zhao Ch. 9-10; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1707.06347\" target=\"_blank\" rel=\"noopener\">PPO paper</a>",
                             "lab": "Compare PPO, TRPO and SAC"
@@ -509,7 +514,8 @@
                                 "Minimax robustness and model uncertainty",
                                 "Corrupted observations and rewards",
                                 "Safe RL and Constrained Policy Optimization (CPO)",
-                                "Reward shaping"
+                                "Reward shaping",
+                                "Running example: link reports are falsified"
                             ],
                             "reading": "Hoang et al. Section 9.1; <a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1705.10528\" target=\"_blank\" rel=\"noopener\">CPO paper</a>",
                             "lab": "Discuss the CPO paper"
@@ -520,7 +526,8 @@
                             "theory": [
                                 "Markov games, Nash and Stackelberg equilibria",
                                 "Cooperation, competition and self-play",
-                                "MADDPG, QMIX and MAPPO"
+                                "MADDPG, QMIX and MAPPO",
+                                "Running example: the attacker also learns which link to attack"
                             ],
                             "reading": "<a class=\"text-uit-primary underline\" href=\"https://marl-book.com/\" target=\"_blank\" rel=\"noopener\">Albrecht et al., Multi-Agent RL</a>",
                             "lab": "Analyse the running example with several agents"
@@ -538,7 +545,8 @@
                                 "Baselines, variance, repeated runs and reproducibility",
                                 "From simulation to deployment",
                                 "LLMs and foundation models combined with RL",
-                                "Course summary and project guidance"
+                                "Course summary and project guidance",
+                                "Running example: compare fairly with shortest-path routing"
                             ],
                             "reading": "<a class=\"text-uit-primary underline\" href=\"https://arxiv.org/abs/1709.06560\" target=\"_blank\" rel=\"noopener\">Deep Reinforcement Learning that Matters</a>",
                             "lab": "Research paper discussion; project consultation"
